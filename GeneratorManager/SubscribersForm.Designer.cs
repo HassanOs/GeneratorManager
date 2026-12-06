@@ -42,6 +42,9 @@
             btnClear = new Button();
             btnUpdate = new Button();
             btnDelete = new Button();
+            txtSearch = new TextBox();
+            cmbFilterAmp = new ComboBox();
+            lblResultCount = new Label();
             dgvSubscribers = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)dgvSubscribers).BeginInit();
             SuspendLayout();
@@ -169,17 +172,43 @@
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 
+            // txtSearch
+            // 
+            txtSearch.Location = new Point(260, 20);
+            txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "Search name, phone or address";
+            txtSearch.Size = new Size(300, 23);
+            txtSearch.TabIndex = 15;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            // 
+            // cmbFilterAmp
+            // 
+            cmbFilterAmp.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFilterAmp.Location = new Point(570, 20);
+            cmbFilterAmp.Name = "cmbFilterAmp";
+            cmbFilterAmp.Size = new Size(100, 23);
+            cmbFilterAmp.TabIndex = 16;
+            cmbFilterAmp.SelectedIndexChanged += cmbFilterAmp_SelectedIndexChanged;
+            // 
+            // lblResultCount
+            // 
+            lblResultCount.AutoSize = true;
+            lblResultCount.Location = new Point(685, 24);
+            lblResultCount.Name = "lblResultCount";
+            lblResultCount.Size = new Size(0, 15);
+            lblResultCount.TabIndex = 17;
+            // 
             // dgvSubscribers
             // 
             dgvSubscribers.AllowUserToAddRows = false;
             dgvSubscribers.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSubscribers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSubscribers.Location = new Point(260, 20);
+            dgvSubscribers.Location = new Point(260, 60);
             dgvSubscribers.MultiSelect = false;
             dgvSubscribers.Name = "dgvSubscribers";
             dgvSubscribers.ReadOnly = true;
             dgvSubscribers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvSubscribers.Size = new Size(620, 420);
+            dgvSubscribers.Size = new Size(620, 380);
             dgvSubscribers.TabIndex = 12;
             dgvSubscribers.CellClick += dgvSubscribers_CellClick;
             // 
@@ -188,6 +217,9 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(900, 460);
+            Controls.Add(lblResultCount);
+            Controls.Add(cmbFilterAmp);
+            Controls.Add(txtSearch);
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(dgvSubscribers);
@@ -229,5 +261,8 @@
         private DataGridView dgvSubscribers;
         private Button btnUpdate;
         private Button btnDelete;
+        private TextBox txtSearch;
+        private ComboBox cmbFilterAmp;
+        private Label lblResultCount;
     }
 }

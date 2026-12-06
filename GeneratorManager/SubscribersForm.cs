@@ -16,13 +16,39 @@ namespace GeneratorManager
         {
             cmbAmperes.Items.AddRange(new object[] { 5, 10, 15, 20, 25, 30 });
             cmbAmperes.SelectedIndex = 0;
+
+            cmbFilterAmp.Items.AddRange(new object[] { "All", "5", "10", "15", "20", "25", "30" });
+            cmbFilterAmp.SelectedIndex = 0;
+
             RefreshGrid();
         }
 
         private void RefreshGrid()
         {
+            string key = txtSearch.Text.Trim().ToLower();
+            string amp = cmbFilterAmp.SelectedItem?.ToString() ?? "All";
+
+            var result = DataStore.Subscribers
+                .Where(s => s.FullName.ToLower().Contains(key)
+                         || s.Phone.Contains(key)
+                         || s.Address.ToLower().Contains(key))
+                .Where(s => amp == "All" || s.Amperes.ToString() == amp)
+                .OrderBy(s => s.FullName)
+                .ToList();
+
             dgvSubscribers.DataSource = null;
-            dgvSubscribers.DataSource = DataStore.Subscribers.ToList();
+            dgvSubscribers.DataSource = result;
+            lblResultCount.Text = $"{result.Count} subscriber(s)";
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            RefreshGrid();
+        }
+
+        private void cmbFilterAmp_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            RefreshGrid();
         }
 
         private bool ValidateInputs()
