@@ -58,6 +58,9 @@ namespace GeneratorManager
             dgvBills.DataSource = null;
             dgvBills.DataSource = result;
             dgvBills.Columns["Amount"].DefaultCellStyle.Format = "0.00 $";
+            dgvBills.Columns["Id"].FillWeight = 40;
+            dgvBills.Columns["Subscriber"].FillWeight = 170;
+            dgvBills.Columns["Paid"].FillWeight = 50;
 
             lblTotals.Text = $"{result.Count} bill(s) - Total: {result.Sum(r => r.Amount):0.00} $";
         }
