@@ -40,6 +40,8 @@
             dtpStartDate = new DateTimePicker();
             btnAdd = new Button();
             btnClear = new Button();
+            btnUpdate = new Button();
+            btnDelete = new Button();
             dgvSubscribers = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)dgvSubscribers).BeginInit();
             SuspendLayout();
@@ -147,6 +149,26 @@
             btnClear.UseVisualStyleBackColor = true;
             btnClear.Click += btnClear_Click;
             // 
+            // btnUpdate
+            // 
+            btnUpdate.Location = new Point(20, 350);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(105, 35);
+            btnUpdate.TabIndex = 13;
+            btnUpdate.Text = "Update";
+            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click;
+            // 
+            // btnDelete
+            // 
+            btnDelete.Location = new Point(135, 350);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(105, 35);
+            btnDelete.TabIndex = 14;
+            btnDelete.Text = "Delete";
+            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
+            // 
             // dgvSubscribers
             // 
             dgvSubscribers.AllowUserToAddRows = false;
@@ -159,12 +181,15 @@
             dgvSubscribers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvSubscribers.Size = new Size(620, 420);
             dgvSubscribers.TabIndex = 12;
+            dgvSubscribers.CellClick += dgvSubscribers_CellClick;
             // 
             // SubscribersForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(900, 460);
+            Controls.Add(btnDelete);
+            Controls.Add(btnUpdate);
             Controls.Add(dgvSubscribers);
             Controls.Add(btnClear);
             Controls.Add(btnAdd);
@@ -202,5 +227,7 @@
         private Button btnAdd;
         private Button btnClear;
         private DataGridView dgvSubscribers;
+        private Button btnUpdate;
+        private Button btnDelete;
     }
 }

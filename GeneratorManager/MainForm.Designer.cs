@@ -60,7 +60,7 @@
             btnBills.Name = "btnBills";
             btnBills.Size = new Size(260, 40);
             btnBills.TabIndex = 2;
-            btnBills.Text = "Bills & Payments";
+            btnBills.Text = "Bills && Payments";
             btnBills.UseVisualStyleBackColor = true;
             btnBills.Click += btnBills_Click;
             // 

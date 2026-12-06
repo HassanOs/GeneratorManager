@@ -92,5 +92,82 @@ namespace GeneratorManager
         {
             ClearInputs();
         }
+
+        private void dgvSubscribers_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            Subscriber sub = (Subscriber)dgvSubscribers.Rows[e.RowIndex].DataBoundItem;
+
+            selectedId = sub.Id;
+            txtName.Text = sub.FullName;
+            txtAddress.Text = sub.Address;
+            txtPhone.Text = sub.Phone;
+            cmbAmperes.SelectedItem = sub.Amperes;
+            dtpStartDate.Value = sub.StartDate;
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            if (selectedId == -1)
+            {
+                MessageBox.Show("Select a subscriber from the table first.", "No selection",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (!ValidateInputs()) return;
+
+            string phone = txtPhone.Text.Trim();
+
+            if (DataStore.Subscribers.Any(s => s.Phone == phone && s.Id != selectedId))
+            {
+                MessageBox.Show("Another subscriber already uses this phone number.", "Duplicate",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Subscriber? sub = DataStore.Subscribers.FirstOrDefault(s => s.Id == selectedId);
+            if (sub == null) return;
+
+            sub.FullName = txtName.Text.Trim();
+            sub.Address = txtAddress.Text.Trim();
+            sub.Phone = phone;
+            sub.Amperes = (int)cmbAmperes.SelectedItem!;
+            sub.StartDate = dtpStartDate.Value.Date;
+
+            RefreshGrid();
+            ClearInputs();
+
+            MessageBox.Show("Subscriber updated.", "Done",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (selectedId == -1)
+            {
+                MessageBox.Show("Select a subscriber from the table first.", "No selection",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int billCount = DataStore.Bills.Count(b => b.SubscriberId == selectedId);
+
+            string message = billCount > 0
+                ? $"This subscriber has {billCount} bill(s). Deleting will remove them too. Continue?"
+                : "Are you sure you want to delete this subscriber?";
+
+            var answer = MessageBox.Show(message, "Confirm delete",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (answer != DialogResult.Yes) return;
+
+            DataStore.Bills.RemoveAll(b => b.SubscriberId == selectedId);
+            DataStore.Subscribers.RemoveAll(s => s.Id == selectedId);
+
+            RefreshGrid();
+            ClearInputs();
+        }
     }
 }
