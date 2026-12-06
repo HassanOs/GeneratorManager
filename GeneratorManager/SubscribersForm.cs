@@ -10,6 +10,8 @@ namespace GeneratorManager
         public SubscribersForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            Theme.AddHeader(this, "Subscribers");
         }
 
         private void SubscribersForm_Load(object sender, EventArgs e)
@@ -39,6 +41,11 @@ namespace GeneratorManager
             dgvSubscribers.DataSource = null;
             dgvSubscribers.DataSource = result;
             lblResultCount.Text = $"{result.Count} subscriber(s)";
+
+            dgvSubscribers.Columns["FullName"].HeaderText = "Full Name";
+            dgvSubscribers.Columns["StartDate"].HeaderText = "Start Date";
+            dgvSubscribers.Columns["Amperes"].HeaderText = "Amps";
+            dgvSubscribers.Columns["Id"].FillWeight = 40;
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)

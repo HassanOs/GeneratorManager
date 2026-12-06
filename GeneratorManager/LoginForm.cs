@@ -8,6 +8,8 @@ namespace GeneratorManager
         public LoginForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            picLogo.Image = Theme.Logo;
         }
 
         private void btnLogin_Click(object sender, EventArgs e)

@@ -7,6 +7,8 @@ namespace GeneratorManager
         public MainForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            picLogo.Image = Theme.Logo;
         }
 
         private void MainForm_Load(object sender, EventArgs e)

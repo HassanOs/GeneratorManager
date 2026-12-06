@@ -10,6 +10,8 @@ namespace GeneratorManager
         public BillsForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
+            Theme.AddHeader(this, "Bills & Payments");
         }
 
         private void BillsForm_Load(object sender, EventArgs e)
@@ -61,6 +63,8 @@ namespace GeneratorManager
             dgvBills.Columns["Id"].FillWeight = 40;
             dgvBills.Columns["Subscriber"].FillWeight = 170;
             dgvBills.Columns["Paid"].FillWeight = 50;
+            dgvBills.Columns["Kwh"].HeaderText = "kWh";
+            dgvBills.Columns["Amperes"].HeaderText = "Amps";
 
             lblTotals.Text = $"{result.Count} bill(s) - Total: {result.Sum(r => r.Amount):0.00} $";
         }

@@ -39,12 +39,15 @@
             lblMonthCollected = new Label();
             lblUnpaidTitle = new Label();
             dgvUnpaid = new DataGridView();
+            picLogo = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)dgvUnpaid).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             SuspendLayout();
             // 
             // lblWelcome
             // 
             lblWelcome.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblWelcome.ForeColor = Color.FromArgb(30, 42, 56);
             lblWelcome.Location = new Point(0, 25);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(760, 35);
@@ -131,6 +134,7 @@
             // 
             lblUnpaidTitle.AutoSize = true;
             lblUnpaidTitle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblUnpaidTitle.ForeColor = Color.FromArgb(30, 42, 56);
             lblUnpaidTitle.Location = new Point(30, 255);
             lblUnpaidTitle.Name = "lblUnpaidTitle";
             lblUnpaidTitle.TabIndex = 9;
@@ -147,11 +151,21 @@
             dgvUnpaid.Size = new Size(700, 120);
             dgvUnpaid.TabIndex = 10;
             // 
+            // picLogo
+            // 
+            picLogo.Location = new Point(30, 18);
+            picLogo.Name = "picLogo";
+            picLogo.Size = new Size(45, 45);
+            picLogo.SizeMode = PictureBoxSizeMode.Zoom;
+            picLogo.TabIndex = 11;
+            picLogo.TabStop = false;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(760, 425);
+            Controls.Add(picLogo);
             Controls.Add(dgvUnpaid);
             Controls.Add(lblUnpaidTitle);
             Controls.Add(lblMonthCollected);
@@ -170,6 +184,7 @@
             Text = "Dashboard";
             Load += MainForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvUnpaid).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -187,5 +202,6 @@
         private Label lblMonthCollected;
         private Label lblUnpaidTitle;
         private DataGridView dgvUnpaid;
+        private PictureBox picLogo;
     }
 }
