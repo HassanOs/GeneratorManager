@@ -48,6 +48,9 @@
             cmbStatus = new ComboBox();
             lblTotals = new Label();
             dgvBills = new DataGridView();
+            btnUpdateBill = new Button();
+            btnDeleteBill = new Button();
+            btnMarkPaid = new Button();
             ((System.ComponentModel.ISupportInitialize)nudMonth).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudYear).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvBills).BeginInit();
@@ -225,12 +228,46 @@
             dgvBills.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvBills.Size = new Size(620, 420);
             dgvBills.TabIndex = 19;
+            dgvBills.CellClick += dgvBills_CellClick;
+            // 
+            // btnUpdateBill
+            // 
+            btnUpdateBill.Location = new Point(20, 405);
+            btnUpdateBill.Name = "btnUpdateBill";
+            btnUpdateBill.Size = new Size(105, 35);
+            btnUpdateBill.TabIndex = 20;
+            btnUpdateBill.Text = "Update";
+            btnUpdateBill.UseVisualStyleBackColor = true;
+            btnUpdateBill.Click += btnUpdateBill_Click;
+            // 
+            // btnDeleteBill
+            // 
+            btnDeleteBill.Location = new Point(135, 405);
+            btnDeleteBill.Name = "btnDeleteBill";
+            btnDeleteBill.Size = new Size(105, 35);
+            btnDeleteBill.TabIndex = 21;
+            btnDeleteBill.Text = "Delete";
+            btnDeleteBill.UseVisualStyleBackColor = true;
+            btnDeleteBill.Click += btnDeleteBill_Click;
+            // 
+            // btnMarkPaid
+            // 
+            btnMarkPaid.Location = new Point(20, 450);
+            btnMarkPaid.Name = "btnMarkPaid";
+            btnMarkPaid.Size = new Size(220, 35);
+            btnMarkPaid.TabIndex = 22;
+            btnMarkPaid.Text = "Mark as Paid";
+            btnMarkPaid.UseVisualStyleBackColor = true;
+            btnMarkPaid.Click += btnMarkPaid_Click;
             // 
             // BillsForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(900, 500);
+            Controls.Add(btnMarkPaid);
+            Controls.Add(btnDeleteBill);
+            Controls.Add(btnUpdateBill);
             Controls.Add(dgvBills);
             Controls.Add(lblTotals);
             Controls.Add(cmbStatus);
@@ -284,5 +321,8 @@
         private ComboBox cmbStatus;
         private Label lblTotals;
         private DataGridView dgvBills;
+        private Button btnUpdateBill;
+        private Button btnDeleteBill;
+        private Button btnMarkPaid;
     }
 }

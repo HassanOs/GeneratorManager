@@ -177,6 +177,104 @@ namespace GeneratorManager
             ClearInputs();
         }
 
+        private void dgvBills_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            int id = (int)dgvBills.Rows[e.RowIndex].Cells["Id"].Value;
+            Bill? bill = DataStore.Bills.FirstOrDefault(b => b.Id == id);
+            if (bill == null) return;
+
+            selectedBillId = bill.Id;
+
+            cmbSubscriber.SelectedValue = bill.SubscriberId;
+            nudMonth.Value = bill.Month;
+            nudYear.Value = bill.Year;
+            cmbSubscriber.Enabled = nudMonth.Enabled = nudYear.Enabled = false;
+
+            txtPrevious.Text = bill.PreviousReading.ToString();
+            txtCurrent.Text = bill.CurrentReading.ToString();
+            txtFeePerAmp.Text = bill.FeePerAmp.ToString();
+            txtPricePerKwh.Text = bill.PricePerKwh.ToString();
+        }
+
+        private Bill? GetSelectedBill()
+        {
+            if (selectedBillId == -1)
+            {
+                MessageBox.Show("Select a bill from the table first.", "No selection",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return null;
+            }
+
+            return DataStore.Bills.FirstOrDefault(b => b.Id == selectedBillId);
+        }
+
+        private void btnUpdateBill_Click(object sender, EventArgs e)
+        {
+            Bill? bill = GetSelectedBill();
+            if (bill == null) return;
+
+            if (bill.IsPaid)
+            {
+                MessageBox.Show("Paid bills can't be edited.", "Not allowed",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (!TryReadInputs(out _, out int current, out decimal fee, out decimal price)) return;
+
+            Subscriber sub = DataStore.Subscribers.First(s => s.Id == bill.SubscriberId);
+
+            bill.CurrentReading = current;
+            bill.FeePerAmp = fee;
+            bill.PricePerKwh = price;
+            bill.CalculateAmount(sub.Amperes);
+
+            RefreshGrid();
+            ClearInputs();
+
+            MessageBox.Show($"Bill updated. New amount: {bill.Amount:0.00} $", "Done",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void btnDeleteBill_Click(object sender, EventArgs e)
+        {
+            Bill? bill = GetSelectedBill();
+            if (bill == null) return;
+
+            var answer = MessageBox.Show("Are you sure you want to delete this bill?", "Confirm delete",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (answer != DialogResult.Yes) return;
+
+            DataStore.Bills.Remove(bill);
+            RefreshGrid();
+            ClearInputs();
+        }
+
+        private void btnMarkPaid_Click(object sender, EventArgs e)
+        {
+            Bill? bill = GetSelectedBill();
+            if (bill == null) return;
+
+            if (bill.IsPaid)
+            {
+                MessageBox.Show("This bill is already paid.", "Info",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            bill.IsPaid = true;
+            bill.PaymentDate = DateTime.Now;
+
+            RefreshGrid();
+            ClearInputs();
+
+            MessageBox.Show("Payment recorded.", "Done",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
         private void cmbSubscriber_SelectedIndexChanged(object sender, EventArgs e)
         {
             FillPreviousReading();
